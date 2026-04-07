@@ -1,6 +1,6 @@
-# linear-graphql-mcp
+# graphql-mcp
 
-MCP server that exposes Linear's GraphQL API as a single `linear_graphql` tool. Works with Claude Code, Cursor, and any MCP client.
+MCP server that exposes any GraphQL API as a single `graphql` tool. Works with Claude Code, Cursor, and any MCP client.
 
 ## Setup
 
@@ -8,13 +8,16 @@ MCP server that exposes Linear's GraphQL API as a single `linear_graphql` tool. 
 uv sync
 ```
 
-Set your Linear API key:
+## Configuration
 
-```bash
-export LINEAR_API_KEY=lin_api_...
-```
+All configuration is via environment variables:
 
-Get one at [Linear Settings > API](https://linear.app/settings/api).
+| Variable | Required | Description |
+|---|---|---|
+| `GRAPHQL_API_URL` | Yes | The GraphQL endpoint URL |
+| `GRAPHQL_API_KEY` | Yes | API key or token for authentication |
+| `GRAPHQL_AUTH_HEADER` | No | Header name for auth (default: `Authorization`) |
+| `GRAPHQL_TIMEOUT` | No | Request timeout in seconds (default: `30`) |
 
 ## Usage with Claude Code
 
@@ -27,11 +30,12 @@ Where `mcp.json` contains:
 ```json
 {
   "mcpServers": {
-    "linear-graphql": {
+    "graphql": {
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/linear-graphql-mcp", "python", "main.py"],
+      "args": ["run", "--directory", "/path/to/graphql-mcp", "python", "main.py"],
       "env": {
-        "LINEAR_API_KEY": "lin_api_..."
+        "GRAPHQL_API_URL": "https://api.example.com/graphql",
+        "GRAPHQL_API_KEY": "your-api-key"
       }
     }
   }
@@ -40,9 +44,9 @@ Where `mcp.json` contains:
 
 ## Tool
 
-### `linear_graphql`
+### `graphql`
 
-Execute any GraphQL query or mutation against Linear.
+Execute any GraphQL query or mutation.
 
 **Parameters:**
 - `query` (string, required) — A GraphQL query or mutation document
@@ -51,21 +55,16 @@ Execute any GraphQL query or mutation against Linear.
 **Examples:**
 
 ```graphql
-# List issues
-query {
-  issues(first: 10) {
-    nodes { id identifier title state { name } }
-  }
-}
+# Query
+query { viewer { id name email } }
 
-# Create a comment
-mutation($issueId: String!, $body: String!) {
-  commentCreate(input: { issueId: $issueId, body: $body }) {
+# Mutation with variables
+mutation($id: String!, $body: String!) {
+  commentCreate(input: { issueId: $id, body: $body }) {
     success
-    comment { id url }
   }
 }
 
-# Introspect mutations
+# Introspection
 query { __type(name: "Mutation") { fields { name } } }
 ```

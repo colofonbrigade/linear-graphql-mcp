@@ -1,7 +1,7 @@
 [project]
-name = "linear-graphql-mcp"
+name = "graphql-mcp"
 version = "0.1.0"
-description = "MCP server exposing Linear's GraphQL API as a tool"
+description = "MCP server exposing any GraphQL API as a tool"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -11,4 +11,10 @@ dependencies = [
 ]
 
 [project.scripts]
-linear-graphql-mcp = "main:main"
+graphql-mcp = "main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+]
