@@ -1,0 +1,14 @@
+[project]
+name = "linear-graphql-mcp"
+version = "0.1.0"
+description = "MCP server exposing Linear's GraphQL API as a tool"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp>=1.27.0",
+]
+
+[project.scripts]
+linear-graphql-mcp = "main:main"
